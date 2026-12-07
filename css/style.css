@@ -979,3 +979,42 @@ footer {
         font-size: 38px;
     }
 }
+
+
+
+/* FIX: MOBILE HEADER OVERLAPPING HERO SECTION */
+
+@media (max-width: 768px) {
+
+    /* Keep the mobile header in normal document flow */
+    header {
+        position: relative;
+        width: 100%;
+    }
+
+    /* Give the hero section proper spacing */
+    #home {
+        padding-top: 60px;
+        min-height: auto;
+    }
+
+    /* Keep profile image fully visible */
+    .hero-container {
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 35px;
+    }
+
+    .hero-image {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        overflow: visible;
+    }
+
+    .profile-image-wrapper {
+        width: 250px;
+        height: 250px;
+        flex-shrink: 0;
+    }
+}
