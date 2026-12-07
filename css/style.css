@@ -982,27 +982,50 @@ footer {
 
 
 
-/* FIX: MOBILE HEADER OVERLAPPING HERO SECTION */
+
+/* MOBILE HERO SECTION FIX */
 
 @media (max-width: 768px) {
 
-    /* Keep the mobile header in normal document flow */
+    /* Keep header fixed */
     header {
-        position: relative;
+        position: fixed;
+        top: 0;
+        left: 0;
         width: 100%;
+        z-index: 1000;
     }
 
-    /* Give the hero section proper spacing */
+    /* Keep navigation compact */
+    .navbar {
+        padding: 12px 5%;
+        gap: 10px;
+    }
+
+    .nav-links {
+        gap: 10px;
+        row-gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    /* Add sufficient space below fixed header */
     #home {
-        padding-top: 60px;
-        min-height: auto;
+        min-height: 100vh;
+        padding: 170px 6% 50px;
+        display: flex;
+        align-items: center;
     }
 
-    /* Keep profile image fully visible */
     .hero-container {
+        display: flex;
         flex-direction: column-reverse;
         align-items: center;
+        justify-content: center;
         gap: 35px;
+        width: 100%;
     }
 
     .hero-image {
@@ -1013,8 +1036,36 @@ footer {
     }
 
     .profile-image-wrapper {
-        width: 250px;
-        height: 250px;
+        width: 230px;
+        height: 230px;
+        max-width: 75vw;
         flex-shrink: 0;
+    }
+
+    .hero-content {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin: 0 auto;
+    }
+
+    .hero-buttons,
+    .hero-socials {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #home {
+        padding-top: 190px;
+    }
+
+    .profile-image-wrapper {
+        width: 200px;
+        height: 200px;
     }
 }
